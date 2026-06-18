@@ -1,0 +1,782 @@
+/* ════════════════════════════════════════════════════════════
+   TradFácil — css/style.css
+   Projeto de Fundamentos de Engenharia de Software
+   ════════════════════════════════════════════════════════════ */
+
+
+/* ══════════════════════════════════
+   1. RESET & VARIÁVEIS
+══════════════════════════════════ */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  /* Superfícies */
+  --bg:       #1A1B1E;
+  --surface:  #232428;
+  --surface2: #2B2D32;
+
+  /* Bordas */
+  --border:   #34363B;
+  --border2:  #45474D;
+
+  /* Texto */
+  --text:  #E6E4E0;
+  --text2: #9C9B98;
+  --text3: #6B6A67;
+
+  /* Cor de destaque (terracota) */
+  --accent:     #C17F4A;
+  --accent-h:   #D89461;
+  --accent-dim: rgba(193, 127, 74, 0.12);
+
+  --danger: #D9695C;
+
+  --radius: 4px;
+}
+
+body {
+  font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+
+/* ══════════════════════════════════
+   2. CABEÇALHO
+══════════════════════════════════ */
+
+.header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 0 28px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+}
+
+.brand-mark {
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--accent);
+  border-radius: var(--radius);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Source Serif 4', serif;
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.brand-name {
+  font-family: 'Source Serif 4', serif;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+  color: var(--text);
+}
+
+.brand-name .accent-text {
+  color: var(--accent);
+}
+
+.brand-sub {
+  font-size: 12px;
+  color: var(--text3);
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.badge-ia {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: var(--radius);
+  background: var(--surface2);
+  border: 1px solid var(--border2);
+  color: var(--text2);
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+}
+
+.btn-config {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 14px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border2);
+  background: var(--surface);
+  color: var(--text2);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s;
+  font-family: inherit;
+}
+
+.btn-config svg { width: 14px; height: 14px; flex-shrink: 0; }
+
+.btn-config:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+
+/* ══════════════════════════════════
+   3. CONTEÚDO PRINCIPAL
+══════════════════════════════════ */
+
+.main {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 32px 20px 64px;
+}
+
+
+/* ══════════════════════════════════
+   4. PAINEL DE CONFIGURAÇÃO DA API
+══════════════════════════════════ */
+
+.settings-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px 24px;
+  margin-bottom: 28px;
+}
+
+.settings-title {
+  font-size: 15px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.settings-sub {
+  font-size: 13px;
+  color: var(--text2);
+  margin-bottom: 18px;
+  line-height: 1.65;
+}
+
+.settings-sub strong {
+  color: var(--accent);
+}
+
+.form-row {
+  display: flex;
+  gap: 12px;
+  align-items: flex-end;
+  flex-wrap: wrap;
+}
+
+.form-group {
+  flex: 1;
+  min-width: 260px;
+}
+
+.form-label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.form-input {
+  width: 100%;
+  padding: 9px 13px;
+  border: 1px solid var(--border2);
+  border-radius: var(--radius);
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.15s;
+  color: var(--text);
+  background: var(--bg);
+}
+
+.form-input:focus {
+  border-color: var(--accent);
+}
+
+.form-note {
+  font-size: 12px;
+  color: var(--text3);
+  margin-top: 8px;
+  line-height: 1.7;
+}
+
+.form-note a {
+  color: var(--accent);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+}
+
+.form-note a:hover {
+  border-bottom-color: var(--accent);
+}
+
+.settings-actions {
+  display: flex;
+  gap: 8px;
+  padding-bottom: 1px;
+}
+
+/* Botões genéricos */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 18px;
+  border-radius: var(--radius);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s;
+  border: none;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: #1A1B1E;
+}
+
+.btn-primary:hover {
+  background: var(--accent-h);
+}
+
+.btn-ghost {
+  background: var(--surface);
+  color: var(--text2);
+  border: 1px solid var(--border2);
+}
+
+.btn-ghost:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+
+/* ══════════════════════════════════
+   5. SELETOR DE MODO (ABAS)
+══════════════════════════════════ */
+
+.sec-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: var(--text3);
+  margin-bottom: 12px;
+}
+
+.modes-wrap {
+  margin-bottom: 28px;
+  border-bottom: 1px solid var(--border);
+}
+
+.modes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.mode {
+  padding: 10px 18px;
+  margin-bottom: -1px;
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  color: var(--text2);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s;
+  font-family: inherit;
+  white-space: nowrap;
+}
+
+.mode:hover {
+  color: var(--text);
+}
+
+.mode.active {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+  font-weight: 600;
+}
+
+
+/* ══════════════════════════════════
+   6. BARRA DE PROGRESSO DO OCR
+══════════════════════════════════ */
+
+.ocr-bar {
+  display: none;
+  align-items: center;
+  gap: 10px;
+  background: var(--surface2);
+  border: 1px solid var(--border2);
+  border-radius: var(--radius);
+  padding: 11px 16px;
+  font-size: 13px;
+  color: var(--accent);
+  font-weight: 500;
+  margin-bottom: 16px;
+}
+
+.ocr-bar.show {
+  display: flex;
+}
+
+/* Spinner circular simples (substitui emoji de relógio) */
+.spinner {
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--border2);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  flex-shrink: 0;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+
+/* ══════════════════════════════════
+   7. GRADE DO TRADUTOR
+══════════════════════════════════ */
+
+.translator {
+  display: grid;
+  grid-template-columns: 1fr 50px 1fr;
+}
+
+
+/* ══════════════════════════════════
+   8. PAINÉIS (ORIGEM E DESTINO)
+══════════════════════════════════ */
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.panel-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface2);
+}
+
+.lang-pick {
+  flex: 1;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--text);
+  cursor: pointer;
+  background: none;
+  border: none;
+  outline: none;
+  padding: 4px 6px;
+  border-radius: var(--radius);
+  transition: background 0.15s;
+  font-family: inherit;
+}
+
+.lang-pick:hover {
+  background: var(--border);
+}
+
+.lang-pick option {
+  background: var(--surface2);
+  color: var(--text);
+}
+
+.panel-actions {
+  display: flex;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.icon-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border2);
+  background: var(--surface);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text2);
+  transition: all 0.15s;
+}
+
+.icon-btn svg {
+  width: 15px;
+  height: 15px;
+}
+
+.icon-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-dim);
+}
+
+/* Textarea de entrada */
+.src-input {
+  width: 100%;
+  min-height: 240px;
+  padding: 16px;
+  border: none;
+  outline: none;
+  resize: vertical;
+  font-family: inherit;
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--text);
+  background: var(--surface);
+  flex: 1;
+}
+
+.src-input::placeholder {
+  color: var(--text3);
+}
+
+/* Área de saída da tradução */
+.out-body {
+  min-height: 240px;
+  padding: 16px;
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--text);
+  white-space: pre-wrap;
+  word-break: break-word;
+  flex: 1;
+}
+
+.out-body.placeholder {
+  color: var(--text3);
+  font-style: italic;
+}
+
+/* Rodapé do painel */
+.panel-foot {
+  padding: 8px 14px;
+  border-top: 1px solid var(--border);
+  background: var(--surface2);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.foot-text {
+  font-size: 12px;
+  color: var(--text3);
+}
+
+.mode-foot-tag {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.kbd-pill {
+  background: var(--border);
+  border-radius: 3px;
+  padding: 1px 6px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text2);
+}
+
+
+/* ══════════════════════════════════
+   9. BOTÃO DE INVERSÃO DE IDIOMAS
+══════════════════════════════════ */
+
+.swap-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding-top: 50px;
+}
+
+.swap-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius);
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text2);
+  transition: all 0.15s;
+}
+
+.swap-btn svg { width: 17px; height: 17px; }
+
+.swap-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-dim);
+}
+
+
+/* ══════════════════════════════════
+   10. BARRA DE AÇÕES
+══════════════════════════════════ */
+
+.action-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 24px 0;
+  flex-wrap: wrap;
+}
+
+.btn-translate {
+  padding: 12px 40px;
+  background: var(--accent);
+  color: #1A1B1E;
+  border: none;
+  border-radius: var(--radius);
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.btn-translate svg { width: 16px; height: 16px; }
+
+.btn-translate:hover:not(:disabled) {
+  background: var(--accent-h);
+}
+
+.btn-translate:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.btn-screen {
+  padding: 12px 22px;
+  background: var(--surface);
+  color: var(--text2);
+  border: 1px solid var(--border2);
+  border-radius: var(--radius);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.btn-screen svg { width: 15px; height: 15px; }
+
+.btn-screen:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* Animação de carregamento (3 pontos) */
+@keyframes dot {
+  0%, 80%, 100% { opacity: 0.2; transform: scale(0.7); }
+  40%           { opacity: 1;   transform: scale(1);   }
+}
+
+.dots {
+  display: inline-flex;
+  gap: 3px;
+  align-items: center;
+}
+
+.dots span {
+  width: 5px;
+  height: 5px;
+  background: currentColor;
+  border-radius: 50%;
+  animation: dot 1.2s ease-in-out infinite;
+}
+
+.dots span:nth-child(2) { animation-delay: 0.2s; }
+.dots span:nth-child(3) { animation-delay: 0.4s; }
+
+
+/* ══════════════════════════════════
+   11. TABELA DE ESTILOS (substitui cards)
+══════════════════════════════════ */
+
+.info-section {
+  margin-top: 40px;
+}
+
+.info-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.info-table th {
+  text-align: left;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: var(--text3);
+  padding: 0 14px 10px;
+  border-bottom: 1px solid var(--border2);
+}
+
+.info-table td {
+  padding: 12px 14px;
+  font-size: 13.5px;
+  color: var(--text2);
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+
+.info-table td:first-child {
+  color: var(--text);
+  font-weight: 600;
+  white-space: nowrap;
+  width: 140px;
+}
+
+.info-table tr:last-child td {
+  border-bottom: none;
+}
+
+.info-table tr:hover td {
+  background: var(--surface2);
+}
+
+
+/* ══════════════════════════════════
+   12. RODAPÉ
+══════════════════════════════════ */
+
+footer {
+  text-align: center;
+  padding: 32px 20px;
+  font-size: 12.5px;
+  color: var(--text3);
+  border-top: 1px solid var(--border);
+  margin-top: 48px;
+}
+
+footer a {
+  color: var(--accent);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+}
+
+footer a:hover {
+  border-bottom-color: var(--accent);
+}
+
+footer strong {
+  color: var(--text2);
+  font-family: 'Source Serif 4', serif;
+}
+
+
+/* ══════════════════════════════════
+   13. NOTIFICAÇÃO TOAST
+══════════════════════════════════ */
+
+.toast {
+  position: fixed;
+  bottom: 22px;
+  left: 50%;
+  transform: translateX(-50%) translateY(10px);
+  background: var(--surface2);
+  border: 1px solid var(--border2);
+  color: var(--text);
+  padding: 10px 22px;
+  border-radius: var(--radius);
+  font-size: 13.5px;
+  font-weight: 500;
+  opacity: 0;
+  transition: all 0.25s;
+  z-index: 999;
+  white-space: nowrap;
+  pointer-events: none;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+
+/* ══════════════════════════════════
+   14. RESPONSIVIDADE
+══════════════════════════════════ */
+
+@media (max-width: 740px) {
+  .header       { padding: 0 16px; }
+  .brand-sub    { display: none; }
+  .main         { padding: 24px 14px 48px; }
+
+  /* Tradutor empilhado em telas pequenas */
+  .translator   { grid-template-columns: 1fr; gap: 12px; }
+  .swap-col     { flex-direction: row; padding-top: 0; justify-content: center; padding: 4px 0; }
+  .swap-btn svg { transform: rotate(90deg); }
+
+  .info-table td:first-child { width: auto; }
+}
+
+/* Respeita preferência por menos animações */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

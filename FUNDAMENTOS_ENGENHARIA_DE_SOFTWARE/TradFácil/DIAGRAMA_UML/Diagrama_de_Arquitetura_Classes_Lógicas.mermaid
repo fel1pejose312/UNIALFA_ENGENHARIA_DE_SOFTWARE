@@ -1,0 +1,25 @@
+graph TD
+    subgraph Camada_Visual [🎨 Camada de Apresentação]
+        UI[🔲 Interface DOM <br> index.html / style.css]
+    end
+
+    subgraph Camada_Logica [⚙️ Camada de Controle: script.js]
+        Mod_Core[📦 Módulo de Estado <br> modoAtual / ocupado / MODOS]
+        Mod_Trad[📦 Módulo de Tradução <br> traduzir / chamarGemini]
+        Mod_OCR[📦 Módulo OCR <br> Evento screenBtn / Tesseract]
+    end
+
+    subgraph Camada_Dados_E_Servicos [🌐 Armazenamento e APIs]
+        Storage[(💾 LocalStorage <br> tradfacil_key)]
+        Gemini[🧠 API Google Gemini]
+        Tesseract[📷 Motor Tesseract.js]
+    end
+
+    %% Relações de dependência entre as peças
+    UI <-->|Envia eventos / Recebe atualizações| Mod_Core
+    Mod_Trad -->|Consulta variáveis e prompts| Mod_Core
+    Mod_OCR -->|Injeta texto capturado| UI
+    
+    Mod_Trad <-->|Lê / Grava Chave| Storage
+    Mod_Trad <-->|Troca dados via internet| Gemini
+    Mod_OCR <-->|Envia frames / Recebe texto| Tesseract

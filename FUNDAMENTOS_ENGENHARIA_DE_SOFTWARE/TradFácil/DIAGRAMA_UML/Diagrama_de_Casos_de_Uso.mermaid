@@ -1,0 +1,15 @@
+graph TD
+    User([👤 Utilizador / Navegador])
+
+    subgraph Site_TradFacil [💻 Fronteira do Sistema: TradFácil]
+        A[🔲 Caso 1: Traduzir Texto Contextualmente]
+        B[🔲 Caso 2: Capturar Tela via OCR]
+        C[🔲 Caso 3: Configurar API Key]
+        D[🔲 Caso 4: Copiar Texto Traduzido]
+    end
+
+    %% Ligações diretas das ações que o usuário pode fazer
+    User -->|Aciona funcionalidade| A
+    User -->|Aciona funcionalidade| B
+    User -->|Aciona funcionalidade| C
+    User -->|Aciona funcionalidade| D

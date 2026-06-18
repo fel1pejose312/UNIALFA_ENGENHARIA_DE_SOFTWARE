@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TradFácil — Tradução Inteligente e Contextual</title>
+  <meta name="description" content="Tradutor com adaptação contextual por IA. Estilos acadêmico, literário, informal, técnico, jurídico e mais.">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Source+Serif+4:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Folha de estilos -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ══════════════════════════════════
+       CABEÇALHO
+  ══════════════════════════════════ -->
+  <header class="header">
+    <a class="brand" href="#">
+      <div class="brand-mark">Tf</div>
+      <div>
+        <div class="brand-name">Trad<span class="accent-text">Fácil</span></div>
+        <div class="brand-sub">Tradução inteligente e contextual</div>
+      </div>
+    </a>
+    <div class="header-right">
+      <span class="badge-ia">Gemini · gratuito</span>
+      <button class="btn-config" id="settingsToggle">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.6 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.6a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        Configurar API
+      </button>
+    </div>
+  </header>
+
+  <!-- ══════════════════════════════════
+       CONTEÚDO PRINCIPAL
+  ══════════════════════════════════ -->
+  <main class="main">
+
+    <!-- ── Painel de configuração da API ── -->
+    <div class="settings-panel" id="settingsPanel" hidden>
+      <div class="settings-title">Configurar API do Google Gemini</div>
+      <div class="settings-sub">
+        O TradFácil usa o Google Gemini, que tem <strong>plano gratuito</strong> (até 1.500 traduções por dia).
+        Sua chave fica salva apenas no seu navegador, neste dispositivo.
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label" for="apiKeyInput">Chave da API Google Gemini</label>
+          <input type="password" class="form-input" id="apiKeyInput" placeholder="AIzaSy..." autocomplete="off">
+          <p class="form-note">
+            Como obter gratuitamente:
+            <strong>1.</strong> Acesse <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a> &middot;
+            <strong>2.</strong> Login com conta Google &middot;
+            <strong>3.</strong> Clique em "Create API Key" &middot;
+            <strong>4.</strong> Cole aqui e salve.
+          </p>
+        </div>
+        <div class="settings-actions">
+          <button class="btn btn-primary" id="saveKey">Salvar</button>
+          <button class="btn btn-ghost" id="closeSettings">Fechar</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Seletor de estilo de tradução ── -->
+    <div class="modes-wrap">
+      <div class="sec-label">Estilo de tradução</div>
+      <div class="modes" role="group" aria-label="Estilos de tradução">
+        <button class="mode active" data-mode="academico">Acadêmico</button>
+        <button class="mode" data-mode="literario">Literário</button>
+        <button class="mode" data-mode="informal">Informal</button>
+        <button class="mode" data-mode="tecnico">Técnico</button>
+        <button class="mode" data-mode="juridico">Jurídico</button>
+        <button class="mode" data-mode="negocios">Negócios</button>
+        <button class="mode" data-mode="formal">Formal</button>
+      </div>
+    </div>
+
+    <!-- ── Barra de progresso do OCR ── -->
+    <div class="ocr-bar" id="ocrBar" aria-live="polite">
+      <span class="spinner" aria-hidden="true"></span>
+      <span id="ocrMsg">Iniciando leitura de tela...</span>
+    </div>
+
+    <!-- ── Área do tradutor ── -->
+    <div class="translator">
+
+      <!-- Painel de origem -->
+      <div class="panel">
+        <div class="panel-head">
+          <select class="lang-pick" id="srcLang" aria-label="Idioma de origem">
+            <option value="Português">Português (PT-BR)</option>
+            <option value="Inglês">Inglês (EN)</option>
+            <option value="Espanhol">Espanhol (ES)</option>
+            <option value="Francês">Francês (FR)</option>
+            <option value="Alemão">Alemão (DE)</option>
+            <option value="Italiano">Italiano (IT)</option>
+            <option value="Japonês">Japonês (JA)</option>
+            <option value="Chinês">Chinês (ZH)</option>
+          </select>
+          <div class="panel-actions">
+            <button class="icon-btn" id="clearBtn" title="Limpar texto" aria-label="Limpar texto">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
+            </button>
+            <button class="icon-btn" id="pasteBtn" title="Colar da área de transferência" aria-label="Colar">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg>
+            </button>
+          </div>
+        </div>
+        <textarea
+          class="src-input"
+          id="srcText"
+          placeholder="Cole ou digite o texto aqui para traduzir..."
+          maxlength="5000"
+          aria-label="Texto de entrada"
+        ></textarea>
+        <div class="panel-foot">
+          <span class="foot-text" id="charCount">0 / 5.000 caracteres</span>
+          <span class="foot-text">
+            <span class="kbd-pill">Ctrl</span> + <span class="kbd-pill">Enter</span> para traduzir
+          </span>
+        </div>
+      </div>
+
+      <!-- Botão de inversão de idiomas -->
+      <div class="swap-col">
+        <button class="swap-btn" id="swapBtn" title="Inverter idiomas" aria-label="Inverter idiomas">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3l4 4-4 4"/><path d="M21 7H7"/><path d="M7 21l-4-4 4-4"/><path d="M3 17h14"/></svg>
+        </button>
+      </div>
+
+      <!-- Painel de destino -->
+      <div class="panel">
+        <div class="panel-head">
+          <select class="lang-pick" id="tgtLang" aria-label="Idioma de destino">
+            <option value="Inglês">Inglês (EN)</option>
+            <option value="Português">Português (PT-BR)</option>
+            <option value="Espanhol">Espanhol (ES)</option>
+            <option value="Francês">Francês (FR)</option>
+            <option value="Alemão">Alemão (DE)</option>
+            <option value="Italiano">Italiano (IT)</option>
+            <option value="Japonês">Japonês (JA)</option>
+            <option value="Chinês">Chinês (ZH)</option>
+          </select>
+          <div class="panel-actions">
+            <button class="icon-btn" id="copyBtn" title="Copiar tradução" aria-label="Copiar tradução">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            </button>
+            <button class="icon-btn" id="dlBtn" title="Baixar como .txt" aria-label="Baixar tradução">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="out-body placeholder" id="output" data-text="" aria-live="polite">
+          A tradução adaptada aparecerá aqui...
+        </div>
+        <div class="panel-foot">
+          <span class="mode-foot-tag" id="modeFootTag">Acadêmico</span>
+          <span class="foot-text" id="outCount"></span>
+        </div>
+      </div>
+
+    </div><!-- .translator -->
+
+    <!-- ── Botões de ação ── -->
+    <div class="action-bar">
+      <button class="btn-translate" id="translateBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
+        Traduzir
+      </button>
+      <button class="btn-screen" id="screenBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg>
+        Ler tela (OCR)
+      </button>
+    </div>
+
+    <!-- ── Tabela de estilos ── -->
+    <div class="info-section">
+      <div class="sec-label">Quando usar cada estilo</div>
+      <table class="info-table">
+        <thead>
+          <tr>
+            <th>Estilo</th>
+            <th>Indicado para</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Acadêmico</td>
+            <td>TCC, artigos, dissertações e relatórios universitários — terminologia científica e impessoalidade.</td>
+          </tr>
+          <tr>
+            <td>Literário</td>
+            <td>Trechos de livros, poesias e textos expressivos — preserva metáforas, ritmo e voz narrativa.</td>
+          </tr>
+          <tr>
+            <td>Informal</td>
+            <td>Conversas, redes sociais e mensagens do dia a dia — tom coloquial e descontraído.</td>
+          </tr>
+          <tr>
+            <td>Técnico</td>
+            <td>Manuais, documentações e especificações de engenharia — preciso e direto.</td>
+          </tr>
+          <tr>
+            <td>Jurídico</td>
+            <td>Contratos, petições e documentos do direito — terminologia legal formal.</td>
+          </tr>
+          <tr>
+            <td>Negócios</td>
+            <td>E-mails corporativos e relatórios executivos — profissional, objetivo e claro.</td>
+          </tr>
+          <tr>
+            <td>Formal</td>
+            <td>Correspondências oficiais e documentos institucionais — linguagem cerimoniosa.</td>
+          </tr>
+          <tr>
+            <td>Ler tela (OCR)</td>
+            <td>Captura texto de qualquer área da tela e envia direto para o campo de tradução.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </main>
+
+  <!-- ══════════════════════════════════
+       RODAPÉ
+  ══════════════════════════════════ -->
+  <footer>
+    <strong>TradFácil</strong> — Projeto de Engenharia de Software ·
+    HTML, CSS e JavaScript ·
+    IA por <a href="https://deepmind.google/gemini" target="_blank" rel="noopener">Google Gemini</a> ·
+    OCR por <a href="https://tesseract.projectnaptha.com" target="_blank" rel="noopener">Tesseract.js</a>
+  </footer>
+
+  <!-- Notificação Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Script principal -->
+  <script src="script.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,32 @@
+graph TD
+    User([👤 Utilizador])
+    UI[🔲 Interface DOM]
+    JS[⚙️ Script JS]
+    Gemini[🧠 API Gemini]
+
+    User -->|1. Clica em 'Traduzir'| UI
+    UI -->|2. Dispara função traduzir| JS
+    
+    subgraph Validacao [Etapa A: Validação Local]
+        JS -->|3. Bloqueia botão & define ocupado=true| UI
+    end
+
+    subgraph Comunicacao [Etapa B: Chamada de Rede]
+        JS -->|4. Envia Texto + Prompt Contextual| Gemini
+    end
+
+    subgraph Resposta_Alternativa [Etapa C: Retorno do Servidor]
+        Gemini -->|5a. Se Sucesso: Retorna texto traduzido| JS
+        Gemini -->|5b. Se Erro: Retorna código de falha| JS
+    end
+
+    subgraph Atualizacao_Tela [Etapa D: Exibição do Resultado]
+        JS -->|6a. Injeta tradução na div#output| UI
+        JS -->|6b. Injeta aviso de erro na div#output| UI
+    end
+
+    subgraph Encerramento_Finally [Etapa E: Finalização Obrigatória]
+        JS -->|7. Restaura o botão para o estado normal & define ocupado=false| UI
+    end
+    
+    UI -->|8. Entrega ecrã liberado e resultado pronto| User
